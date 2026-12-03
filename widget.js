@@ -16,7 +16,7 @@ var css=`
 #fp .mid{text-align:center;padding-top:6px}
 #fp .tm2{font-size:1.15rem;font-weight:800}
 #fp .dt{font-size:.7rem;color:#6b7b8a;margin-bottom:6px}
-#fp .btn{display:inline-block;background:#0b8f5a;color:#fff!important;text-decoration:none;border-radius:20px;padding:6px 14px;font-weight:700;font-size:.85rem}
+#fp .btn{display:inline-block;white-space:nowrap;background:#0b8f5a;color:#fff!important;text-decoration:none;border-radius:20px;padding:6px 14px;font-weight:700;font-size:.85rem}
 #fp .btn.off{background:#b9c4cd;pointer-events:none}
 #fp .dr{margin-top:8px;font-size:.78rem;color:#34495e}
 #fp .live{background:#e8f6ef;color:#0b8f5a;border-radius:8px;padding:2px 8px;font-size:.72rem;font-weight:700}
@@ -25,7 +25,7 @@ var css=`
 #fp .ok{color:#0b8f5a}#fp .no{color:#c0392b}
 #fp .foot{font-size:.72rem;color:#6b7b8a;text-align:center;margin:18px 0 6px;line-height:1.7}
 #fp .empty{text-align:center;color:#6b7b8a;padding:24px}
-@media(max-width:480px){#fp .row{grid-template-columns:1fr 92px 1fr}#fp .tm img{width:36px;height:36px}#fp .tn{font-size:.85rem}}
+@media(max-width:480px){#fp .btn{padding:6px 10px;font-size:.78rem}#fp .row{grid-template-columns:1fr 92px 1fr}#fp .tm img{width:36px;height:36px}#fp .tn{font-size:.85rem}}
 `;
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 var root=document.getElementById('fp');if(!root)return;
