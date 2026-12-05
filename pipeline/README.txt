@@ -1,0 +1,5 @@
+Football site pipeline (no secrets here). Files live in ~/site on the workspace box; backup copy in the matchpredict-ar/matchdata repo under pipeline/.
+Secrets are NOT stored here: ~/site/.apikey (API-Football key: dashboard.api-football.com > My Access, login via vault "API-Football (poop58106)") and ~/site/.ghtoken (classic PAT public_repo for matchpredict-ar; regenerate at github.com/settings/tokens, sudo password = vault "GitHub (poop58106)").
+Daily: python3 daily.py DATE (adds matches to data.json; add missing Arabic names to names.json first/after), write articles (markup from daily.markup(m) first, then Arabic text, sources named), publish in Blogger (blog 5085400322508166640, config-h), store m['article'], python3 publish.py data.json.
+Nightly: python3 results.py YESTERDAY, then for each finished match set data-result="H-A" on .match-data in the post editor (nsoPic iframe), click Update, verify live feed. python3 publish.py data.json.
+Never Restore/Apply a theme. Theme backup: simo_theme_v14.xml was lost in reset; export again via Theme > Backup if needed.
