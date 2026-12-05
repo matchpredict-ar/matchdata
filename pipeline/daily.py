@@ -5,6 +5,7 @@ K=open('.apikey').read().strip()
 LG={200:'البطولة الاحترافية المغربية',186:'الرابطة المحترفة الجزائرية',307:'دوري روشن السعودي',301:'دوري أدنوك للمحترفين',305:'دوري نجوم قطر',39:'الدوري الإنجليزي',140:'الدوري الإسباني',2:'دوري أبطال أوروبا',135:'الدوري الإيطالي',78:'الدوري الألماني',61:'الدوري الفرنسي',3:'الدوري الأوروبي'}
 PRI=[2,39,140,135,78,61,3,307,301,305,200]   # 186 excluded unless added by hand
 def api(p):
+    import time; time.sleep(7)
     r=urllib.request.Request('https://v3.football.api-sports.io/'+p,headers={'x-apisports-key':K}); return json.load(urllib.request.urlopen(r))
 def pois(l,k): return math.exp(-l)*l**k/math.factorial(k)
 def probs(lh,la):
@@ -19,10 +20,10 @@ def probs(lh,la):
     s=h+d+a;H,D,A=[round(100*x/s) for x in (h,d,a)]
     D+=100-H-D-A
     return [H,D,A],best[:2]
-def stat(team,league,season,venue):
-    g=api(f'teams/statistics?league={league}&season={season}&team={team}')['response']['goals']
-    f=g['for']['average'][venue];a=g['against']['average'][venue]
-    return float(f or 0),float(a or 0)
+def stat(fid):
+    p=api('predictions?fixture=%s'%fid)['response'][0]['teams']
+    g=lambda t,v:(float(t['league']['goals']['for']['average'][v] or 0),float(t['league']['goals']['against']['average'][v] or 0))
+    return g(p['home'],'home'),g(p['away'],'away')
 def markup(m):
     p=m['p'];i,j=m['ms']
     tip='تعادل' if i==j else ('فوز '+m['home']['n'] if i>j else 'فوز '+m['away']['n'])
@@ -38,7 +39,7 @@ if __name__=='__main__':
     cand.sort(key=key); out=[]
     for f in cand[:10]:
         lg,se=f['league']['id'],f['league']['season'];h,a=f['teams']['home'],f['teams']['away']
-        hf,ha=stat(h['id'],lg,se,'home');af,aa=stat(a['id'],lg,se,'away')
+        (hf,ha),(af,aa)=stat(f['fixture']['id'])
         lh=max(.3,(hf+aa)/2);la=max(.3,(af+ha)/2);p,ms=probs(lh,la)
         nm=lambda t:names.get(str(t['id']))
         for t in (h,a):
