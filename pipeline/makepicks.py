@@ -23,7 +23,12 @@ OVERRIDE = {'يوفنتوس': '#111111', 'ريال مدريد': '#FEBE10', 'إن
             'ميلان': '#C8102E', 'نيوكاسل': '#241F20', 'توتنهام': '#0B1B3A',
             'الحزم': '#12335C', 'الأهلي': '#00693E',
             'الفتح': '#0A3A24', 'الشباب': '#111111',
-            'الهلال': '#0B1E3F', 'أبها': '#8C1D18'}
+            'الهلال': '#0B1E3F', 'أبها': '#8C1D18',
+            'الدرعية': '#3A2A1A', 'الخليج': '#04351F',
+            'برشلونة': '#004D98', 'كوفنتري': '#3DAEE9',
+            'رايو فاييكانو': '#C8102E',
+            'أستون فيلا': '#670E36',
+            'الوصل': '#8A6D00', 'يونايتد': '#2B2B2B'}
 
 def dominant(path):
     try:
@@ -68,7 +73,16 @@ def main():
     if not cand:
         print('no matches for', day)
         sys.exit(1)
-    cand.sort(key=lambda m: -(WEIGHT.get(m['league'], 2.0) + max(m['p']) / 100.0))
+    if '--ids' in sys.argv:
+        ids = sys.argv[sys.argv.index('--ids') + 1].split(',')
+        byid = {m['id']: m for m in cand}
+        missing = [i for i in ids if i not in byid]
+        if missing:
+            print('not on that day:', missing)
+            sys.exit(1)
+        cand = [byid[i] for i in ids]
+    else:
+        cand.sort(key=lambda m: -(WEIGHT.get(m['league'], 2.0) + max(m['p']) / 100.0))
     picks = []
     for m in cand[:3]:
         hl, al = logo(m, 'home'), logo(m, 'away')
