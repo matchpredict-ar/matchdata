@@ -33,15 +33,16 @@ function isFin(m){return m.status==='FT'||m.status==='AET'||m.status==='PEN';}
 function T(ts){return new Date(ts*1000).toLocaleTimeString('ar-MA-u-nu-latn',{hour:'2-digit',minute:'2-digit',hour12:false});}
 function pb(v,top){return '<div class="pb'+(top?' top':'')+'">'+v+'%<small>فوز</small></div>';}
 function card(m){
- var mx=Math.max.apply(null,m.p),fin=isFin(m),now=Date.now()/1000,live=!fin&&now>=m.ts;
- var topIdx=m.p.indexOf(mx),mid;
+ var hasP=!!(m.p&&m.p.length===3);
+ var mx=hasP?Math.max.apply(null,m.p):0,fin=isFin(m),now=Date.now()/1000,live=!fin&&now>=m.ts;
+ var topIdx=hasP?m.p.indexOf(mx):-1,mid;
  if(fin){mid='<div class="sc">'+m.score[0]+' - '+m.score[1]+'</div><div class="dt">انتهت</div>';}
  else{mid='<div class="tm2">'+T(m.ts)+'</div><div class="dt">'+(live?'<span class="live">بدأت المباراة</span>':'بتوقيت جهازك')+'</div>';}
- var btn=m.article?'<a class="btn" href="'+m.article+'">التوقع</a>':'<span class="btn off">التوقع قريباً</span>';
+ var btn=m.article?'<a class="btn" href="'+m.article+'">'+(hasP?'التوقع':'التفاصيل')+'</a>':'<span class="btn off">'+(hasP?'التوقع قريباً':'التفاصيل قريباً')+'</span>';
  var h='<div class="card"><div class="lg">'+m.league+'</div><div class="row">'+
-  '<div class="tm"><img loading="lazy" src="'+m.home.l+'" alt=""><div class="tn">'+m.home.n+'</div>'+pb(m.p[0],topIdx===0)+'</div>'+
-  '<div class="mid">'+mid+btn+'<div class="dr">تعادل '+m.p[1]+'%</div></div>'+
-  '<div class="tm"><img loading="lazy" src="'+m.away.l+'" alt=""><div class="tn">'+m.away.n+'</div>'+pb(m.p[2],topIdx===2)+'</div></div>';
+  '<div class="tm"><img loading="lazy" src="'+m.home.l+'" alt=""><div class="tn">'+m.home.n+'</div>'+(hasP?pb(m.p[0],topIdx===0):'')+'</div>'+
+  '<div class="mid">'+mid+btn+(hasP?'<div class="dr">تعادل '+m.p[1]+'%</div>':'<div class="dr">الأرقام غير متاحة بعد</div>')+'</div>'+
+  '<div class="tm"><img loading="lazy" src="'+m.away.l+'" alt=""><div class="tn">'+m.away.n+'</div>'+(hasP?pb(m.p[2],topIdx===2):'')+'</div></div>';
  if(fin&&m.correct!==null&&m.correct!==undefined){h+='<div class="res '+(m.correct?'ok':'no')+'">'+(m.correct?'\u2714 توقعنا كان صحيحاً':'\u2718 توقعنا لم يصب هذه المرة')+'</div>';}
  return h+'</div>';
 }
